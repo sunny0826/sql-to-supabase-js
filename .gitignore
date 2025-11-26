@@ -1,0 +1,7 @@
+.DS_Store
+.trae
+__pycache__/
+logs/
+
+.env.dev
+.env.supabase

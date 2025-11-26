@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL 转 Supabase JS 转换器</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SQL 转 Supabase JS 转换器</h1>
+            <p>将标准 SQL 查询转换为 Supabase JavaScript 客户端代码</p>
+        </header>
+
+        <section class="config-section">
+            <div class="section-header">
+                <h2>Supabase 配置 (可选 - 用于验证)</h2>
+                <button id="toggleConfigBtn" class="text-btn">显示/隐藏</button>
+            </div>
+            <div id="configContent" class="config-content">
+                <div class="form-group">
+                    <label for="supabaseUrl">Supabase URL</label>
+                    <input type="text" id="supabaseUrl" placeholder="https://xyz.supabase.co">
+                </div>
+                <div class="form-group">
+                    <label for="supabaseKey">Supabase Anon Key</label>
+                    <input type="password" id="supabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+                </div>
+            </div>
+        </section>
+
+        <main class="converter-box">
+            <div class="input-section">
+                <div class="section-header">
+                    <div class="header-title-group">
+                        <h2>SQL 输入</h2>
+                        <span class="hint">支持 SELECT, INSERT, UPDATE, DELETE</span>
+                    </div>
+                    <button id="clearBtn" class="secondary-btn" title="清空输入框" style="padding: 0.2rem 0.6rem; font-size: 0.8rem;">清除</button>
+                </div>
+                <textarea id="sqlInput" placeholder="例如: SELECT * FROM users WHERE age > 18 ORDER BY created_at DESC" spellcheck="false"></textarea>
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </div>
+
+            <div class="actions">
+                <button id="convertBtn" class="primary-btn">转换 &rarr;</button>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <h2>Supabase JS 输出</h2>
+                    <div class="header-actions">
+                        <button id="runBtn" class="secondary-btn" title="在浏览器中运行此代码（需要配置 Supabase）">运行验证</button>
+                        <button id="copyBtn" class="secondary-btn">复制代码</button>
+                    </div>
+                </div>
+                <pre id="codeOutput" class="code-block"><code class="language-javascript">// 等待输入...</code></pre>
+            </div>
+        </main>
+
+        <section id="resultSection" class="result-section" style="display: none;">
+            <div class="section-header">
+                <h2>执行结果</h2>
+                <span id="executionTime" class="hint"></span>
+            </div>
+            <pre id="resultOutput" class="code-block result-block"><code class="language-json">// 等待执行...</code></pre>
+        </section>
+
+        <footer>
+            <p>基于 Supabase JavaScript Client v2 API 文档构建</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
